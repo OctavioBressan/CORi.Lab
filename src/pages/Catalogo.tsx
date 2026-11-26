@@ -1,8 +1,9 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import SkeletonAlfombras from "../components/SkeletonAlfombras.tsx";  
 
-import texturaTejida from "../assets/textura-navbar.png";
+import texturaTejida from "../assets/textura-navbar.webp";
 import type { Alfombra } from "../types/Alfombra.ts";
 import { obtenerCatalogo } from "../services/alfombrasService.ts";
 import DecoracionesMarca from "../components/DecoracionesMarca.tsx";
@@ -65,8 +66,9 @@ const Catalogo = () => {
       </div>
 
       {/* Estados de la consulta */}
-      {cargando ? (
-        <p>Cargando catálogo...</p>
+      {cargando ? (<div className="2xl:px-24">
+    <SkeletonAlfombras cantidad={6} />
+  </div>
       ) : error ? (
         <p role="alert">
           No se pudo cargar el catálogo.

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
-import texturaTejida from "../assets/textura-navbar.png";
+import texturaTejida from "../assets/textura-navbar.webp";
 import BotonCompartir from "./BotonCompartir.tsx";
 import type { Alfombra } from "../types/Alfombra";
 import { obtenerDestacadas } from "../services/alfombrasService.ts";

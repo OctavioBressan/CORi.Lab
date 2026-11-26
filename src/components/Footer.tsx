@@ -1,8 +1,8 @@
 
 import { Link } from "react-router";
 
-import texturaTejida from "../assets/textura-navbar.png";
-import logoTejido from "../assets/logo-tejido.png";
+import texturaTejida from "../assets/textura-navbar.webp";
+import logoTejido from "../assets/logo-tejido.webp";
 import { FaInstagram } from "react-icons/fa";
 
 import estrellaAzul from "../assets/brand/03_estrella_azul.svg";

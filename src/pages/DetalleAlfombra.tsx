@@ -5,7 +5,9 @@ import { Link, useParams } from "react-router";
 import type { Alfombra } from "../types/Alfombra.ts";
 import { obtenerAlfombraPorSlug } from "../services/alfombrasService.ts";
 
-import texturaTejida from "../assets/textura-navbar.png";
+import NotFound from "./NotFound.tsx";
+
+import texturaTejida from "../assets/textura-navbar.webp";
 import LupaAlfombra from "../components/LupaAlfombra.tsx";
 import BotonCompartir from "../components/BotonCompartir.tsx";
 
@@ -63,7 +65,7 @@ const DetalleAlfombra = () => {
 
   // Alfombra inexistente
   if (!alfombra) {
-    return <p className="p-8">No encontramos esta alfombra.</p>;
+  return <NotFound tipo="alfombra" />;
   }
 
   // Estado comercial

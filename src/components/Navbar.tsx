@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import logoTejido from "../assets/logo-tejido.png";
-import texturaNavbar from "../assets/textura-navbar.png";
+import logoTejido from "../assets/logo-tejido.webp";
+import texturaNavbar from "../assets/textura-navbar.webp";
 
 const NavBar = () => {
   const [menuAbierto, setMenuAbierto] = useState(false);
