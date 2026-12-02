@@ -1,3 +1,4 @@
+
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 import sol from "../assets/hero/Sol.webp";
@@ -27,26 +28,36 @@ const sombras = {
   `,
 };
 
-const animacionEntrada = (delay: number, reducirMovimiento: boolean) => ({
+const animacionEntrada = (
+  delay: number,
+  reducirMovimiento: boolean,
+  iniciarAnimacion: boolean
+) => ({
   initial: reducirMovimiento
     ? false
     : { opacity: 0, y: 18, scale: 0.97 },
 
-  animate: { opacity: 1, y: 0, scale: 1 },
+  animate: iniciarAnimacion || reducirMovimiento
+    ? { opacity: 1, y: 0, scale: 1 }
+    : { opacity: 0, y: 18, scale: 0.97 },
 
   transition: {
     duration: 0.8,
     ease: "easeOut" as const,
-    delay: reducirMovimiento ? 0 : delay,
+    delay: iniciarAnimacion && !reducirMovimiento ? delay : 0,
   },
 });
 
-const Hero = () => {
+type HeroProps = {
+  iniciarAnimacion?: boolean;
+};
+
+const Hero = ({ iniciarAnimacion = true }: HeroProps) => {
   const reducirMovimiento = useReducedMotion();
 
   return (
     <section className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-12 lg:grid-cols-2 lg:items-center lg:gap-6 lg:px-10 lg:pt-16 lg:pb-15 xl:max-w-[1450px]">
-      
+
       {/* Elemento decorativo del manual de marca */}
       <DecoracionesMarca seccion="hero" />
 
@@ -85,8 +96,8 @@ const Hero = () => {
       </div>
 
       {/* Composición visual de alfombras */}
-      {/* Contenedor principal: controla el tamaño del fondo */}
       <div className="relative mx-auto aspect-square w-[90%] max-w-[600px] xl:w-full xl:max-w-[680px]">
+
         {/* Fondo: siempre visible, sin animación */}
         <img
           src={fondo}
@@ -98,13 +109,18 @@ const Hero = () => {
 
         {/* Contenedor de las cinco alfombras */}
         <div className="absolute top-1/2 left-1/2 z-10 h-[95%] w-[90%] -translate-x-1/2 -translate-y-1/2">
+
           {/* Sol: aparece último */}
           <motion.img
             src={sol}
             alt="Alfombra de un sol multicolor"
             className="absolute top-0 left-[30%] z-10 w-[47%] lg:top-[2%] lg:left-[30%]"
             style={{ filter: sombras.intermedia }}
-            {...animacionEntrada(0.32, Boolean(reducirMovimiento))}
+            {...animacionEntrada(
+              0.32,
+              Boolean(reducirMovimiento),
+              iniciarAnimacion
+            )}
           />
 
           {/* Paisaje: aparece tercero */}
@@ -113,7 +129,11 @@ const Hero = () => {
             alt="Alfombra de paisaje al atardecer"
             className="absolute top-[22%] left-[68%] z-20 w-[38%] lg:top-[24%] lg:left-[64%]"
             style={{ filter: sombras.intermedia }}
-            {...animacionEntrada(0.16, Boolean(reducirMovimiento))}
+            {...animacionEntrada(
+              0.16,
+              Boolean(reducirMovimiento),
+              iniciarAnimacion
+            )}
           />
 
           {/* Psicodélica inferior: aparece cuarta */}
@@ -122,7 +142,11 @@ const Hero = () => {
             alt="Alfombra psicodélica multicolor"
             className="absolute top-[48%] left-[28%] z-20 w-[41%] lg:top-[49%] lg:left-[27%]"
             style={{ filter: sombras.intermedia }}
-            {...animacionEntrada(0.24, Boolean(reducirMovimiento))}
+            {...animacionEntrada(
+              0.24,
+              Boolean(reducirMovimiento),
+              iniciarAnimacion
+            )}
           />
 
           {/* Rosa y celeste: aparece segunda */}
@@ -131,7 +155,11 @@ const Hero = () => {
             alt="Alfombra abstracta rosa y celeste"
             className="absolute top-[44%] left-[65%] z-30 w-[34%] lg:top-[46%] lg:left-[60%]"
             style={{ filter: sombras.superior }}
-            {...animacionEntrada(0.08, Boolean(reducirMovimiento))}
+            {...animacionEntrada(
+              0.08,
+              Boolean(reducirMovimiento),
+              iniciarAnimacion
+            )}
           />
 
           {/* Perro: aparece primero */}
@@ -140,8 +168,13 @@ const Hero = () => {
             alt="Alfombra con forma de perro"
             className="absolute top-[12%] left-[-5%] z-40 w-[43%] lg:top-[18%] lg:left-[0%]"
             style={{ filter: sombras.perro }}
-            {...animacionEntrada(0, Boolean(reducirMovimiento))}
+            {...animacionEntrada(
+              0,
+              Boolean(reducirMovimiento),
+              iniciarAnimacion
+            )}
           />
+
         </div>
       </div>
     </section>
